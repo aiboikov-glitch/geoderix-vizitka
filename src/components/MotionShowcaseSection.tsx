@@ -42,7 +42,7 @@ export function MotionShowcaseSection() {
               muted
               controls
               assets-loading-ui="none"
-              className="block aspect-video w-full bg-[#0C0F14]"
+              className="block aspect-video w-full bg-[#111110]"
             />
           </div>
 

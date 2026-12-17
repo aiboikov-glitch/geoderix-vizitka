@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, EnvelopeSimple, GithubLogo, PaperPlaneTilt } from '@phosphor-icons/react';
+import { Check, Copy, Globe, PaperPlaneTilt } from '@phosphor-icons/react';
 import { SITE_CONTENT } from '../content/site';
 
 interface FormErrors {
@@ -22,7 +22,6 @@ export function ContactSection() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<SubmittedData | null>(null);
-  const [emailCopied, setEmailCopied] = useState(false);
   const [summaryCopied, setSummaryCopied] = useState(false);
 
   const validate = (): FormErrors => {
@@ -33,11 +32,12 @@ export function ContactSection() {
     const cleanContact = contactValue.trim();
     const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanContact);
     const looksLikeTelegram = /^@[a-zA-Z0-9_]{4,}$/.test(cleanContact);
-    if (!looksLikeEmail && !looksLikeTelegram) {
-      next.contact = 'Введите корректный email или Telegram в формате @username.';
+    const looksLikePhone = /^\+?[0-9\s()-]{10,}$/.test(cleanContact);
+    if (!looksLikeEmail && !looksLikeTelegram && !looksLikePhone) {
+      next.contact = 'Введите Telegram (@username), телефон или email.';
     }
     if (details.trim().length < 10) {
-      next.details = 'Коротко опишите задачу (минимум 10 символов).';
+      next.details = 'Коротко опишите объект или вопрос (минимум 10 символов).';
     }
     return next;
   };
@@ -59,19 +59,9 @@ export function ContactSection() {
     }, 180);
   };
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(brand.email);
-      setEmailCopied(true);
-      window.setTimeout(() => setEmailCopied(false), 2000);
-    } catch {
-      setEmailCopied(false);
-    }
-  };
-
   const handleCopySummary = async () => {
     if (!submitted) return;
-    const text = `Заявка с сайта\nИмя: ${submitted.name}\nКонтакт: ${submitted.contact}\nЗадача: ${submitted.details}`;
+    const text = `Приглашение на встречу (Геодерикс)\nИмя: ${submitted.name}\nКонтакт: ${submitted.contact}\nЗадача: ${submitted.details}`;
     try {
       await navigator.clipboard.writeText(text);
       setSummaryCopied(true);
@@ -81,11 +71,11 @@ export function ContactSection() {
     }
   };
 
-  const mailtoHref = submitted
-    ? `mailto:${brand.email}?subject=${encodeURIComponent(`Проект от ${submitted.name}`)}&body=${encodeURIComponent(
-        `Контакт для ответа: ${submitted.contact}\n\nЗадача:\n${submitted.details}`,
+  const telegramShareHref = submitted
+    ? `${brand.telegramUrl}?text=${encodeURIComponent(
+        `Здравствуйте, Артем Игоревич! ${submitted.name} (${submitted.contact}). Задача: ${submitted.details}`,
       )}`
-    : `mailto:${brand.email}`;
+    : brand.telegramUrl;
 
   return (
     <section
@@ -123,27 +113,14 @@ export function ContactSection() {
                 <span>Telegram {brand.telegramHandle}</span>
               </a>
 
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] whitespace-nowrap"
-              >
-                {emailCopied ? (
-                  <Check size={16} weight="regular" className="text-[var(--success)]" aria-hidden="true" />
-                ) : (
-                  <Copy size={16} weight="regular" aria-hidden="true" />
-                )}
-                <span>{emailCopied ? 'Почта скопирована' : brand.email}</span>
-              </button>
-
               <a
-                href={brand.githubUrl}
+                href={brand.websiteUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] whitespace-nowrap"
               >
-                <GithubLogo size={16} weight="regular" aria-hidden="true" />
-                <span>GitHub</span>
+                <Globe size={16} weight="regular" aria-hidden="true" />
+                <span>{brand.websiteLabel}</span>
               </a>
             </div>
           </div>
@@ -155,14 +132,14 @@ export function ContactSection() {
               <div className="space-y-5" role="status" aria-live="polite">
                 <div className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-accent-soft)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent)]">
                   <Check size={15} weight="regular" aria-hidden="true" />
-                  <span>Черновик заявки сформирован</span>
+                  <span>Черновик приглашения сформирован</span>
                 </div>
 
                 <h3 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
                   Спасибо, {submitted.name}
                 </h3>
                 <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Статический сайт-визитка работает без бэкенда, поэтому вы можете сразу открыть почтовый клиент с заполненным письмом или скопировать текст для отправки в Telegram.
+                  Отправьте готовый текст напрямую в Telegram или скопируйте черновик, чтобы согласовать время встречи.
                 </p>
 
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 text-sm text-[var(--text-primary)]">
@@ -176,11 +153,13 @@ export function ContactSection() {
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
-                    href={mailtoHref}
+                    href={telegramShareHref}
+                    target="_blank"
+                    rel="noreferrer"
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] whitespace-nowrap"
                   >
-                    <EnvelopeSimple size={16} weight="regular" aria-hidden="true" />
-                    <span>Открыть письмо</span>
+                    <PaperPlaneTilt size={16} weight="regular" aria-hidden="true" />
+                    <span>Написать в Telegram</span>
                   </a>
 
                   <button
@@ -189,7 +168,7 @@ export function ContactSection() {
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)] whitespace-nowrap"
                   >
                     <Copy size={16} weight="regular" aria-hidden="true" />
-                    <span>{summaryCopied ? 'Текст скопирован' : 'Скопировать заявку'}</span>
+                    <span>{summaryCopied ? 'Текст скопирован' : 'Скопировать текст'}</span>
                   </button>
 
                   <button
@@ -203,7 +182,7 @@ export function ContactSection() {
                     }}
                     className="inline-flex min-h-[44px] items-center px-3 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
                   >
-                    Отправить ещё раз
+                    Заполнить заново
                   </button>
                 </div>
               </div>
@@ -223,7 +202,7 @@ export function ContactSection() {
                       setName(event.target.value);
                       if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
-                    placeholder="Например, Мария Волкова"
+                    placeholder="Например, Дмитрий Соколов"
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     className="min-h-[46px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] px-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
@@ -237,7 +216,7 @@ export function ContactSection() {
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="contact-channel" className="text-sm font-medium text-[var(--text-primary)]">
-                    Email или Telegram для ответа
+                    Telegram, телефон или email
                   </label>
                   <input
                     id="contact-channel"
@@ -248,7 +227,7 @@ export function ContactSection() {
                       setContactValue(event.target.value);
                       if (errors.contact) setErrors((prev) => ({ ...prev, contact: undefined }));
                     }}
-                    placeholder="name@company.ru или @username"
+                    placeholder="@username, +7 999 000 00 00 или name@company.ru"
                     aria-invalid={Boolean(errors.contact)}
                     aria-describedby={errors.contact ? 'contact-channel-error' : undefined}
                     className="min-h-[46px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] px-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
@@ -262,7 +241,7 @@ export function ContactSection() {
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="contact-details" className="text-sm font-medium text-[var(--text-primary)]">
-                    Коротко о проекте и сроках
+                    Объект, задача или вопрос
                   </label>
                   <textarea
                     id="contact-details"
@@ -273,7 +252,7 @@ export function ContactSection() {
                       setDetails(event.target.value);
                       if (errors.details) setErrors((prev) => ({ ...prev, details: undefined }));
                     }}
-                    placeholder="Какой сайт или интерфейс нужен, на какую дату ориентируетесь"
+                    placeholder="Район в МО, тип работ (топосъёмка, сканирование, вынос границ) и удобное время встречи"
                     aria-invalid={Boolean(errors.details)}
                     aria-describedby={errors.details ? 'contact-details-error' : undefined}
                     className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
@@ -287,14 +266,14 @@ export function ContactSection() {
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                   <p className="text-xs text-[var(--text-muted)]">
-                    Нажимая кнопку, вы формируете локальный черновик обращения без передачи данных третьим лицам.
+                    Форма готовит локальный черновик для отправки в Telegram без передачи данных третьим лицам.
                   </p>
                   <button
                     type="submit"
                     disabled={submitting}
                     className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[var(--accent)] px-6 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60 active:scale-[0.98] whitespace-nowrap"
                   >
-                    {submitting ? 'Формирую заявку...' : cta.primaryLabel}
+                    {submitting ? 'Готовлю приглашение...' : cta.primaryLabel}
                   </button>
                 </div>
               </form>

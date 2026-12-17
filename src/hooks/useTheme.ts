@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 export type ThemeMode = 'light' | 'dark';
 
 function readInitialTheme(): ThemeMode {
-  if (typeof document === 'undefined') return 'light';
+  if (typeof document === 'undefined') return 'dark';
   const current = document.documentElement.getAttribute('data-theme');
   if (current === 'dark' || current === 'light') return current;
-  return 'light';
+  return 'dark';
 }
 
 export function useTheme() {

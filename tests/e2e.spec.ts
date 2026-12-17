@@ -25,7 +25,7 @@ test.describe('E2E: пользовательские сценарии сайта
     await page.getByRole('button', { name: 'Разобрать кейс' }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText('Норд Платформа');
+    await expect(dialog).toContainText('Автомобильная дорога М-11 «Нева»');
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
@@ -35,7 +35,7 @@ test.describe('E2E: пользовательские сценарии сайта
     await page.goto('/', { waitUntil: 'networkidle' });
 
     const secondQuestion = page.getByRole('button', {
-      name: /Что именно я получу в результате/,
+      name: /Почему так дорого\?/,
     });
     await expect(secondQuestion).toHaveAttribute('aria-expanded', 'false');
 
@@ -62,9 +62,9 @@ test.describe('E2E: пользовательские сценарии сайта
     await page.locator('#contact-details').fill('Нужен корпоративный сайт-визитка с кейсами за две недели.');
     await submitButton.click();
 
-    await expect(page.getByText('Черновик заявки сформирован')).toBeVisible();
+    await expect(page.getByText('Черновик приглашения сформирован')).toBeVisible();
     await expect(page.getByText('Спасибо, Мария Волкова')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Открыть письмо' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Написать в Telegram' })).toBeVisible();
   });
 
   test('мобильная навигация имеет достаточный тач-таргет и открывает меню', async ({ page }) => {

@@ -56,7 +56,7 @@ export function Hero() {
               src={hero.image}
               alt={hero.imageAlt}
               fetchPriority="high"
-              className="aspect-[4/5] w-full object-cover"
+              className="aspect-[4/5] w-full object-cover object-top"
             />
           </div>
         </div>

@@ -3,21 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Алексей Соколов. Продуктовый дизайн и веб-архитектура</title>
+    <title>Артем Игоревич Великолепный. Геодерикс</title>
     <meta
       name="description"
-      content="Персональный сайт-визитка Алексея Соколова: проектирование интерфейсов, дизайн-системы и быстрая фронтенд-разработка для технологических команд."
+      content="Личная визитка Артема Игоревича Великолепного, генерального директора геодезической компании Геодерикс. Топографическая съёмка, лазерное сканирование, вынос границ в Московской области."
     />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script>
       (() => {
         try {
           const saved = localStorage.getItem('site-theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'light';
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           document.documentElement.setAttribute('data-theme', theme);
         } catch {
-          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
       })();
     </script>

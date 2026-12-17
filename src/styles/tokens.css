@@ -1,38 +1,38 @@
-/* Токены дизайн-системы. Единственный источник правды для светлой и тёмной тем. */
+/* Токены дизайн-системы Геодерикс. Тёплый графит + жёлтый цвет строительной техники, без синих оттенков. */
 :root {
   color-scheme: light;
-  --bg-page: #f6f7f9;
+  --bg-page: #f4f3ee;
   --bg-surface: #ffffff;
-  --bg-subtle: #eceff3;
-  --bg-accent-soft: #eaf0fd;
-  --border-subtle: rgba(17, 20, 24, 0.1);
-  --border-strong: rgba(17, 20, 24, 0.22);
-  --text-primary: #111418;
-  --text-secondary: #47515e;
-  --text-muted: #606c7b;
-  --accent: #255ce0;
-  --accent-hover: #1c49ba;
-  --accent-fg: #f8fafc;
-  --danger: #c62828;
-  --success: #1b6e44;
-  --shadow-tinted: 0 20px 50px -24px rgba(17, 24, 39, 0.16);
+  --bg-subtle: #e9e7df;
+  --bg-accent-soft: #fbf3d5;
+  --border-subtle: rgba(22, 22, 20, 0.11);
+  --border-strong: rgba(22, 22, 20, 0.24);
+  --text-primary: #161614;
+  --text-secondary: #4d4b44;
+  --text-muted: #6c695f;
+  --accent: #b37e00;
+  --accent-hover: #966900;
+  --accent-fg: #ffffff;
+  --danger: #b91c1c;
+  --success: #166534;
+  --shadow-tinted: 0 20px 50px -24px rgba(22, 22, 20, 0.16);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-page: #0c0f14;
-  --bg-surface: #141922;
-  --bg-subtle: #1b2230;
-  --bg-accent-soft: #17233b;
-  --border-subtle: rgba(241, 244, 248, 0.11);
-  --border-strong: rgba(241, 244, 248, 0.24);
-  --text-primary: #f1f4f8;
-  --text-secondary: #9aa6b8;
-  --text-muted: #7f8ca0;
-  --accent: #5c8dff;
-  --accent-hover: #7aa3ff;
-  --accent-fg: #0a0f1a;
+  --bg-page: #111110;
+  --bg-surface: #191917;
+  --bg-subtle: #23221f;
+  --bg-accent-soft: #2b2512;
+  --border-subtle: rgba(244, 243, 238, 0.11);
+  --border-strong: rgba(244, 243, 238, 0.24);
+  --text-primary: #f4f3ee;
+  --text-secondary: #aba89e;
+  --text-muted: #827f75;
+  --accent: #eab308;
+  --accent-hover: #facc15;
+  --accent-fg: #111110;
   --danger: #f87171;
   --success: #4ade80;
-  --shadow-tinted: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+  --shadow-tinted: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
 }
